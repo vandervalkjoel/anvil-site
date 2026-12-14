@@ -29,7 +29,7 @@
 <nav><a href="index.html">Anvil</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="delete-account.html">Delete account</a> &middot; <a href="support.html">Support</a></nav>
 
 <h1>Anvil Privacy Policy</h1>
-<p class="updated">Effective date: November 9, 2026</p>
+<p class="updated">Effective date: December 14, 2026</p>
 
 <p>Anvil (published as "Anvil: Workout Tracker" on the App Store, and as Anvil
 on Google Play) is a strength training log for iPhone and Android. This
@@ -49,7 +49,9 @@ weights, is stored on your device. On iPhone that is Apple's on-device storage
 (SwiftData). On Android it is a database on the phone (Room) and the app's
 settings files (DataStore). No account is required to use the app, and this
 data is never uploaded to us, except what a feedback screenshot you choose to send from a
-test build shows (see <a href="#feedback-reports">Feedback reports</a>).</p>
+test build shows (see <a href="#feedback-reports">Feedback reports</a>) and, on iPhone, the copy of
+your program and history that the optional Claude connector keeps once you turn it on (see
+<a href="#claude-connector">Connect to Claude</a>).</p>
 
 <h3>On iPhone: iCloud and location</h3>
 <p>If your iPhone is signed in to iCloud, Anvil also keeps a copy of this data
@@ -86,8 +88,9 @@ requires the high-sampling-rate-sensors permission for this kind of foreground
 service; it needs no prompt, and Anvil reads no sensor.</p>
 
 <h2>The optional AI coach</h2>
-<p>Anvil has one optional AI feature, the Coach, which you reach from the Coach
-tab (on iPhone, also from the Travel sheet). It is powered by Claude,
+<p>Anvil has two optional Claude features: the Coach, and on iPhone the Claude connector (see
+<a href="#claude-connector">Connect to Claude</a>). The Coach is reached from the Coach
+tab (on iPhone, also from the Travel sheet) and is powered by Claude,
 an artificial intelligence service operated by Anthropic. You type a request
 about your training plan (build a program, change today's workout, and on iPhone adjust for
 travel) and the coach answers with a plan you can review, apply, or discard.</p>
@@ -173,6 +176,87 @@ We do not use your data to train any artificial intelligence model either.
 Claude returns a plan, which you can review,
 edit, apply, or discard in the app.</p>
 
+<h2>Connect to Claude (iPhone, optional)</h2>
+<p id="claude-connector">Anvil for iPhone can also let your own Claude read your training plan and
+history and suggest changes to it. This is separate from the Coach above, it is off by default, and
+the rest of the app works fully without it. Anvil for Android does not have it.</p>
+
+<h3>Your permission comes first</h3>
+<p>Nothing is uploaded until you open Settings, then Connect to Claude, read the
+consent panel there and choose Agree and connect. This agreement is separate from the Coach's:
+agreeing to one does not agree to the other. If you choose Not now, nothing is uploaded. Connecting
+also needs an Anvil account, the same kind the Coach uses (see Signing in above).</p>
+
+<h3>What is uploaded</h3>
+<p>Once the connector is on, Anvil uploads these to our backend (Supabase), under your account, and
+keeps them up to date as you train:</p>
+<ul>
+  <li>a copy of your active program: its name and id, your weight unit, each day's name, focus and id,
+  the exercises on each day with their names, ids, set counts, rep ranges and superset pairings, your
+  equipment setup (the equipment you have and whether your loadout is used), and any travel window
+  with its end date, equipment and the lifts it trains each day; and</li>
+  <li>a summary of your history: your sessions from the last 90 days (at most 60), each with its id,
+  date, and day name and id, and every set you logged in it (set number, weight, reps and whether it
+  was a working, back-off or drop set), plus, for every lift you have ever logged, its name, whether it
+  is weighted, how many sessions you have done it in, your best weight and reps with their date, and
+  its trend over time with the change shown on the Progress tab.</li>
+</ul>
+<p>The copy holds no estimated one-rep maximum, volume total or projection. It does not hold your
+name, email, location or device identifiers.</p>
+
+<h3>How Claude reaches it</h3>
+<p>You add Anvil to your own Claude as a custom connector, using a personal link that Anvil creates
+for you in Settings. Anvil keeps the link on your phone, in the iPhone Keychain, so it can show it to you again. Our
+server keeps only a one-way hash of the link, to recognise it and to find your copy. The link itself
+is sent in the web address each time Claude uses it, so keep it private. In Settings under Connect to
+Claude you can make a new link, or revoke the link. Anvil adopts a new link only after it has ended
+every other link; if it cannot, you keep the old link and the attempt fails. The old link is
+certain to end when you turn the connector off, Revoke or Remove (below). If the link leaks, turn the
+connector off, Revoke or Remove.</p>
+<p>Anyone who has the link can read your copy, queue suggested changes to your plan and cancel
+suggestions that are still waiting. They cannot change your plan itself: nothing in the app changes
+until you review a suggestion on your phone and tap Apply. You can apply a suggestion for up to 7
+days. That is not a deletion date: each suggestion, whether waiting or already applied, dismissed,
+cancelled or expired, stays on our backend with Claude's one or two sentence summary of it and the
+changes it proposes, until you turn the connector off, revoke the link, remove it, sign out or delete your
+account. What Claude and Anthropic do with
+what Claude reads is governed by your own Claude account and Anthropic's terms for it,
+not by this policy.</p>
+
+<h3>Turning it off and deleting it</h3>
+<ul>
+  <li><strong>Turning the connector off</strong> in Settings deletes your program and history copies
+  and every suggestion the connector holds, waiting or resolved, from our backend, revokes your link,
+  and withdraws your agreement. If Anvil cannot reach the backend, some steps may not complete. After
+  turning the connector off, check that the switch reads off. If it does not, or the app later shows
+  it off unexpectedly, use Remove below, turn it off again, or delete your account. When Anvil waits
+  for an upload that was under way, it waits at most a few seconds before it deletes the copy a
+  second time, so a copy still being uploaded after that can land and stay until you turn the
+  connector off again, use Remove or delete your account.</li>
+  <li><strong>Revoke</strong> in Settings does the same but keeps your agreement.</li>
+  <li><strong>Signing out</strong> of Anvil, on any iPhone where you are signed in, first asks the
+  backend to do the same, waiting up to 5 seconds before signing you out anyway. It does not matter
+  whether you agreed to the connector on that phone. If the connection is slow, the sign-out can go
+  ahead before the deletion has finished, and a copy being uploaded at that moment can stay on our
+  backend. If your phone has no connection or no session when you sign out, Anvil cannot reach the
+  backend: the copy, suggestions and link stay there after you sign out, and the link keeps
+  working.
+  Signing out also makes the phone forget your agreement and your link. So when you sign
+  back in, Settings, then Connect to Claude shows the agreement panel first.</li>
+  <li><strong>Remove</strong> is on that agreement panel. If you are signed in but have not agreed,
+  tap "Remove anything already on Anvil's server" and confirm. It deletes your program and history
+  copies and every suggestion from our backend and revokes every link. It does not ask you to agree
+  and uploads nothing. Anvil tells you whether it worked; if it did not, try again. If you
+  signed out without a connection, sign back in and use Remove, or delete your account, which removes
+  all of it. A guest account cannot be signed back into, so a guest who signs out without a
+  connection cannot use either route and the copy, suggestions and link stay on our backend. A
+  guest should turn the connector off or delete the account before signing out.</li>
+  <li><strong>Deleting your account</strong> removes your copies, suggestions and link along with the
+  account. Your on-device workouts are not affected by any of these.</li>
+</ul>
+<p>The copy is used only so your Claude can read it and suggest changes. It is not used for advertising or
+tracking, or to train any model.</p>
+
 <h2>Feedback reports (test builds only)</h2>
 <p id="feedback-reports">In test builds only (TestFlight and developer builds), shaking your phone opens a
 feedback form. When you send a report, we store it on our backend (Supabase) under your account: the
@@ -186,9 +270,12 @@ in App Store and Google Play builds for customers.</p>
 <h2>Where your data goes</h2>
 <ul>
   <li><strong>Supabase</strong> hosts our backend: your account (if you sign in),
-  the AI requests described above, and, in test builds, feedback reports and their photos.</li>
+  the AI requests described above, on iPhone the Claude connector's copy of your program and
+  history if you turn it on, and, in test builds, feedback reports and their photos.</li>
   <li><strong>Anthropic</strong> operates the Claude service that processes the
-  content of each Coach request to produce your plan.</li>
+  content of each Coach request to produce your plan. If you use the Claude connector, Claude
+  reads your copy for you through your own Claude account; that is your account's relationship with
+  Anthropic, not a transfer made by Anvil.</li>
   <li><strong>Apple Maps</strong> (iPhone only) is used only when you open the gym
   map: it receives the area the map shows and any search text, sent straight from
   your iPhone to Apple, never through Anvil.</li>
@@ -222,6 +309,12 @@ has an email address, you can also email
 <a href="mailto:vandervalkjoel@gmail.com">vandervalkjoel@gmail.com</a> from that
 address and we will remove it. A guest account has no email address to match, so
 deleting it in the app is the only route for a guest account.</p>
+<p>The Claude connector's copy of your program and history, and its suggestions (waiting or
+resolved, with their summaries and proposed changes), are not kept the way Coach requests
+are: they are deleted when you turn the connector off, revoke the link, use Remove or sign out on an
+iPhone, and with your account. See
+<a href="#claude-connector">Connect to Claude</a> for what can leave a copy behind, the offline case,
+and guest accounts, which cannot be signed back into.</p>
 <p>Deleting an account does not remove a small usage record that the backend keeps
 for each Coach call: the model used, token counts, timing, the outcome and a
 fingerprint of the request. It holds none of your text, program or attachment, and
