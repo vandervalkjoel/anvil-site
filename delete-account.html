@@ -30,14 +30,16 @@
 <nav><a href="index.html">Anvil</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="delete-account.html">Delete account</a> &middot; <a href="support.html">Support</a></nav>
 
 <h1>How to delete your Anvil account</h1>
-<p class="updated">Anvil: Workout Tracker (iPhone) and Anvil (Android), by Joel Vandervalk. Last updated November 9, 2026.</p>
+<p class="updated">Anvil: Workout Tracker (iPhone) and Anvil (Android), by Joel Vandervalk. Last updated December 14, 2026.</p>
 
-<p>You only have an Anvil account if you signed in to use the optional AI Coach,
-or, in a test build, sent a feedback report (which creates a guest account if you were
+<p>You only have an Anvil account if you signed in to use the optional AI Coach
+or the iPhone Claude connector, or, in a test build, sent a feedback report (which creates a guest account if you were
 not signed in). This page explains how to delete that account and the data stored with it. It does
 not apply to the workouts on your phone, which never leave your device unless you
-use your phone's backup, or, in a test build, send a feedback screenshot that shows
-them (see "What is not deleted" below and
+use your phone's backup, on iPhone turn on the optional Claude connector (it keeps a copy of your
+program and history on our backend, see
+<a href="privacy.html#claude-connector">Connect to Claude</a>), or, in a test build, send a feedback
+screenshot that shows them (see "What is not deleted" below and
 <a href="privacy.html#feedback-reports">Feedback reports</a> in the privacy policy).</p>
 
 <h2>Delete it in the app (fastest)</h2>
@@ -81,6 +83,9 @@ Anvil's access to it, use the third-party sign-in settings in your Google Accoun
   <li>Every Coach request stored under your account: the text you typed, the
   program and equipment details that were sent with it, any photo or document you
   attached, and the answer that came back.</li>
+  <li>On iPhone, if you used the optional Claude connector, the copy of your program and history
+  it uploaded, every suggested plan change it holds, waiting or resolved, with its summary, and your
+  connector link.</li>
   <li>On the phone, Anvil also clears its stored sign-in, your Coach conversations
   and your Coach agreement.</li>
 </ul>
@@ -101,6 +106,8 @@ and their photos.</p>
   Google Account backup on Android, is held by Apple or Google under your account.
   Delete it in your phone's settings (see the <a href="privacy.html">Privacy
   Policy</a>).</li>
+  <li><strong>What Claude already read through the connector.</strong> It stays in your own Claude
+  conversations and is governed by your Claude account, outside Anvil's deletion.</li>
   <li><strong>Anonymous usage records.</strong> For each Coach call the backend
   keeps the model used, token counts, timing, the outcome and a fingerprint of the
   request. It holds none of your text, program or attachment, and deleting your
