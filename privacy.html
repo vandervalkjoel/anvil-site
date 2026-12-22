@@ -29,7 +29,7 @@
 <nav><a href="index.html">Anvil</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="delete-account.html">Delete account</a> &middot; <a href="support.html">Support</a></nav>
 
 <h1>Anvil Privacy Policy</h1>
-<p class="updated">Effective date: December 14, 2026</p>
+<p class="updated">Effective date: December 18, 2026</p>
 
 <p>Anvil (published as "Anvil: Workout Tracker" on the App Store, and as Anvil
 on Google Play) is a strength training log for iPhone and Android. This
@@ -50,7 +50,7 @@ weights, is stored on your device. On iPhone that is Apple's on-device storage
 settings files (DataStore). No account is required to use the app, and this
 data is never uploaded to us, except what a feedback screenshot you choose to send from a
 test build shows (see <a href="#feedback-reports">Feedback reports</a>) and, on iPhone, the copy of
-your program and history that the optional Claude connector keeps once you turn it on (see
+your program, exercise library and history that the optional Claude connector keeps once you turn it on (see
 <a href="#claude-connector">Connect to Claude</a>).</p>
 
 <h3>On iPhone: iCloud and location</h3>
@@ -178,7 +178,7 @@ edit, apply, or discard in the app.</p>
 
 <h2>Connect to Claude (iPhone, optional)</h2>
 <p id="claude-connector">Anvil for iPhone can also let your own Claude read your training plan and
-history and suggest changes to it. This is separate from the Coach above, it is off by default, and
+history, suggest changes to it, and suggest new programs, workouts, travel plans and exercises. This is separate from the Coach above, it is off by default, and
 the rest of the app works fully without it. Anvil for Android does not have it.</p>
 
 <h3>Your permission comes first</h3>
@@ -194,7 +194,9 @@ keeps them up to date as you train:</p>
   <li>a copy of your active program: its name and id, your weight unit, each day's name, focus and id,
   the exercises on each day with their names, ids, set counts, rep ranges and superset pairings, your
   equipment setup (the equipment you have and whether your loadout is used), and any travel window
-  with its end date, equipment and the lifts it trains each day; and</li>
+  with its end date, equipment and the lifts it trains each day;</li>
+  <li>your exercise library: each exercise's name, id, muscle group and equipment, including the
+  names of exercises you created, so Claude can use lifts you already have; and</li>
   <li>a summary of your history: your sessions from the last 90 days (at most 60), each with its id,
   date, and day name and id, and every set you logged in it (set number, weight, reps and whether it
   was a working, back-off or drop set), plus, for every lift you have ever logged, its name, whether it
@@ -213,12 +215,12 @@ Claude you can make a new link, or revoke the link. Anvil adopts a new link only
 every other link; if it cannot, you keep the old link and the attempt fails. The old link is
 certain to end when you turn the connector off, Revoke or Remove (below). If the link leaks, turn the
 connector off, Revoke or Remove.</p>
-<p>Anyone who has the link can read your copy, queue suggested changes to your plan and cancel
+<p>Anyone who has the link can read your copy, queue suggested plan changes, new programs, one-off workouts, travel plans and new exercises, and cancel
 suggestions that are still waiting. They cannot change your plan itself: nothing in the app changes
 until you review a suggestion on your phone and tap Apply. You can apply a suggestion for up to 7
 days. That is not a deletion date: each suggestion, whether waiting or already applied, dismissed,
 cancelled or expired, stays on our backend with Claude's one or two sentence summary of it and the
-changes it proposes, until you turn the connector off, revoke the link, remove it, sign out or delete your
+proposal it holds, until you turn the connector off, revoke the link, remove it, sign out or delete your
 account. What Claude and Anthropic do with
 what Claude reads is governed by your own Claude account and Anthropic's terms for it,
 not by this policy.</p>
@@ -310,7 +312,7 @@ has an email address, you can also email
 address and we will remove it. A guest account has no email address to match, so
 deleting it in the app is the only route for a guest account.</p>
 <p>The Claude connector's copy of your program and history, and its suggestions (waiting or
-resolved, with their summaries and proposed changes), are not kept the way Coach requests
+resolved, with their summaries and proposals), are not kept the way Coach requests
 are: they are deleted when you turn the connector off, revoke the link, use Remove or sign out on an
 iPhone, and with your account. See
 <a href="#claude-connector">Connect to Claude</a> for what can leave a copy behind, the offline case,
