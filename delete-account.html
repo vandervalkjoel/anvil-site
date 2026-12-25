@@ -30,14 +30,14 @@
 <nav><a href="index.html">Anvil</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="delete-account.html">Delete account</a> &middot; <a href="support.html">Support</a></nav>
 
 <h1>How to delete your Anvil account</h1>
-<p class="updated">Anvil: Workout Tracker (iPhone) and Anvil (Android), by Joel Vandervalk. Last updated December 14, 2026.</p>
+<p class="updated">Anvil: Workout Tracker (iPhone) and Anvil (Android), by Joel Vandervalk. Last updated December 23, 2026.</p>
 
 <p>You only have an Anvil account if you signed in to use the optional AI Coach
-or the iPhone Claude connector, or, in a test build, sent a feedback report (which creates a guest account if you were
+or the optional Claude connector, or, in a test build, sent a feedback report (which creates a guest account if you were
 not signed in). This page explains how to delete that account and the data stored with it. It does
 not apply to the workouts on your phone, which never leave your device unless you
-use your phone's backup, on iPhone turn on the optional Claude connector (it keeps a copy of your
-program and history on our backend, see
+use your phone's backup, turn on the optional Claude connector (it keeps a copy of your
+program, exercise library and history on our backend, see
 <a href="privacy.html#claude-connector">Connect to Claude</a>), or, in a test build, send a feedback
 screenshot that shows them (see "What is not deleted" below and
 <a href="privacy.html#feedback-reports">Feedback reports</a> in the privacy policy).</p>
@@ -61,7 +61,8 @@ longer be reached from your phone and we cannot match it to you. On Android, the
 same happens if you clear the app's storage or move to a new phone (a backup brings
 your workouts back but not your sign-in), so delete the account first; uninstalling
 does not delete it. On iPhone, uninstalling does not sign you out, so if you removed Anvil and have
-not signed out, reinstall it and delete the account from Settings, then Account.</p>
+not signed out, reinstall it and delete the account from Settings, then Account. A new iPhone may come up
+signed out, so a guest should delete the account on the old iPhone before giving it up.</p>
 
 <h2 id="by-email">Ask by email</h2>
 <p>Deleting it in the app is the only route for a guest account, which has no email
@@ -83,16 +84,16 @@ Anvil's access to it, use the third-party sign-in settings in your Google Accoun
   <li>Every Coach request stored under your account: the text you typed, the
   program and equipment details that were sent with it, any photo or document you
   attached, and the answer that came back.</li>
-  <li>On iPhone, if you used the optional Claude connector, the copy of your program and history
-  it uploaded, every suggested plan change it holds, waiting or resolved, with its summary, and your
+  <li>If you used the optional Claude connector, the copy of your program, exercise library and history
+  it uploaded, every suggestion it holds, waiting or resolved, with its summary, and your
   connector link.</li>
-  <li>On the phone, Anvil also clears its stored sign-in, your Coach conversations
-  and your Coach agreement.</li>
+  <li>On the phone, Anvil also clears its stored sign-in, your Coach conversations,
+  your Coach agreement, and your Claude connector agreement and link.</li>
 </ul>
 
-<p id="feedback-reports">In test builds only (TestFlight and developer builds), a feedback report you sent by
+<p id="feedback-reports">In test builds only (TestFlight builds, developer builds, and Android builds installed outside Google Play), a feedback report you sent by
 shaking your phone is stored under your account too: the category, your message, the screenshot and photos
-you attached, the platform, app version and build, the build type (developer or TestFlight), your phone's OS
+you attached, the platform, app version and build, the build type (developer, TestFlight or an Android build from outside Google Play), your phone's OS
 version and model, the screen you were on, your account id and whether you are signed in as a guest. The app
 sends it to no one else. The developer reads reports and may review them with the help of
 Anthropic's Claude, the AI provider named in the Privacy Policy. Deleting your account deletes your reports
